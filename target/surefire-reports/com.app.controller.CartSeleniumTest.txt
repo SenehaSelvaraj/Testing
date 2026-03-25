@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: com.app.controller.CartSeleniumTest
+-------------------------------------------------------------------------------
+Tests run: 4, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 25.21 s -- in com.app.controller.CartSeleniumTest

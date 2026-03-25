@@ -1,0 +1,8 @@
+com\app\controller\CartSeleniumTest.class
+com\app\entity\ProductTest.class
+com\app\TestSeleniumProduct.class
+com\app\controller\CartControllerTest.class
+com\app\controller\ProductSelenium.class
+com\app\service\ServiceTest.class
+com\app\QuickBuyApplicationTests.class
+com\app\controller\ProductControllerTest.class
