@@ -1,8 +1,6 @@
 package com.app;
 
-
-import static org.junit.Assert.assertTrue;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.time.Duration;
 
@@ -26,7 +24,6 @@ class TestSeleniumProduct {
 		driver.quit();
 	}
 	
-
 
 	@Test 
 	public void searchButton() {
