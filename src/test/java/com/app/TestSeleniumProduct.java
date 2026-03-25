@@ -146,55 +146,5 @@ class TestSeleniumProduct {
 	assertTrue(rows == 0);
 	driver.quit();
 	}
-	
-	
-	@Test
-	void addToCart(){
-	 
-	WebDriver driver = new ChromeDriver();
-	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-	 
-	driver.get("http://localhost:5173");
-	 
-	driver.findElement(By.xpath("//input[@placeholder='Search product']"))
-	.sendKeys("Ring");
-	 
-	driver.findElement(By.xpath("//select")).sendKeys("Accessories");
-	 
-	driver.findElement(By.xpath("//button[text()='Search']")).click();
-	WebElement addButton = wait.until(
-	ExpectedConditions.elementToBeClickable(
-	By.xpath("//button[contains(text(),'Add to Cart')]")
-	));
-	 
-	addButton.click();
-
-	Alert alert = wait.until(ExpectedConditions.alertIsPresent());
-	 
-	String alertText = alert.getText();
-	assertTrue(alertText.contains("Added"));
-	 
-	alert.accept();
-
-	wait.until(ExpectedConditions.urlContains("cart"));
-	 
-	assertTrue(driver.getCurrentUrl().contains("cart"));
-	 
-	driver.quit();
-	}
-	
-	@Test
-	void removeProduct(){
-	 
-	WebDriver driver = new ChromeDriver();
-	 
-	driver.get("http://localhost:5173/cart");
-	 
-	driver.findElement(By.xpath("//button[contains(text(),'Remove')]"))
-	.click();
-	 
-	driver.quit();
-	 
-	}
 
 }

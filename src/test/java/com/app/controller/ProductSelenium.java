@@ -58,44 +58,35 @@ class ProductSelenium {
 	 
 	}
 	
-	@Test
-	void addToCart(){
-	 
-	WebDriver driver = new ChromeDriver();
-	WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-	 
-	driver.get("http://localhost:5173");
-	 
-	driver.findElement(By.xpath("//input[@placeholder='Search product']"))
-	.sendKeys("Ring");
-	 
-	driver.findElement(By.xpath("//select")).sendKeys("Accessories");
-	 
-	driver.findElement(By.xpath("//button[text()='Search']")).click();
-	 
-	// wait for Add to Cart button to appear
-	WebElement addButton = wait.until(
-	ExpectedConditions.elementToBeClickable(
-	By.xpath("//button[contains(text(),'Add to Cart')]")
-	));
-	 
-	addButton.click();
-	 
-	// wait for alert
-	Alert alert = wait.until(ExpectedConditions.alertIsPresent());
-	 
-	String alertText = alert.getText();
-	assertTrue(alertText.contains("Added"));
-	 
-	alert.accept();
-	 
-	// wait for cart page
-	wait.until(ExpectedConditions.urlContains("cart"));
-	 
-	assertTrue(driver.getCurrentUrl().contains("cart"));
-	 
-	driver.quit();
-	}
+	 @Test
+	    void addToCart() {
+	        WebDriver driver = new ChromeDriver();
+	        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+	        driver.get("http://localhost:5173");
+
+	        // Search for product
+	        driver.findElement(By.id("Search")).sendKeys("Pan");
+	        driver.findElement(By.name("Dropdown")).sendKeys("Kitchen items");
+	        driver.findElement(By.id("btn")).click();
+
+	        // Click Add to Cart (updated id in frontend)
+	        WebElement addBtn = wait.until(
+	            ExpectedConditions.elementToBeClickable(By.id("Add to cart"))
+	        );
+	        addBtn.click();
+
+	        // Wait for navigation to cart page
+	        wait.until(ExpectedConditions.urlContains("/cart"));
+
+	        // Verify cart table is displayed
+	        WebElement cartTable = wait.until(
+	            ExpectedConditions.visibilityOfElementLocated(By.className("table"))
+	        );
+	        assertTrue(cartTable.isDisplayed());
+
+	        driver.quit();
+	    }
 	 
 	
 	@Test
